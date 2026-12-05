@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6f78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ترکر مراجع">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'">
+<title>ترکر مراجع</title>
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;font-display:swap;src:local('Vazirmatn'),local('Vazirmatn Regular'),url(fonts/Vazirmatn-Regular.woff2) format('woff2')}
+@font-face{font-family:Vazirmatn;font-weight:700;font-display:swap;src:local('Vazirmatn Bold'),local('Vazirmatn-Bold'),url(fonts/Vazirmatn-Bold.woff2) format('woff2')}
+:root{--bg:#f3f6f8;--card:#fff;--ink:#1f2d3a;--mut:#6a7886;--ln:#dce3e8;--ac:#1f6f78;--acs:#e3f0f1;--wr:#a8650f;--dg:#b4443c}
+@media(prefers-color-scheme:dark){:root{--bg:#141b21;--card:#1c262e;--ink:#e6edf2;--mut:#93a1ad;--ln:#2b3843;--ac:#4fb3bd;--acs:#1f3a3f;--wr:#e0a24a;--dg:#e07a72}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--ac)}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.dng{color:var(--dg);border-color:var(--dg)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}
+input[type=checkbox]{width:auto}
+#lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:24px;max-width:420px;width:100%;display:grid;gap:12px}
+.box h2,.box h3{margin:0}
+#lmsg{margin:0;color:var(--mut);font-size:13px}
+#lerr{color:var(--dg);min-height:1.5em}
+header{background:var(--card);border-bottom:1px solid var(--ln);padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{font-size:18px;margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.tools select{width:auto;padding:5px 8px}
+nav{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px}
+nav button.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+main{padding:20px;max-width:1100px;margin:auto}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.row h2{margin:0;font-size:18px}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--ln);border-radius:12px;background:var(--card);margin-bottom:18px}
+.stats div{flex:1 1 150px;padding:14px 18px;border-inline-start:1px solid var(--ln)}
+.stats div:first-child{border:0}
+.stats b{display:block;font-size:24px;line-height:1.3}
+.stats span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pn{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.pn h3{margin:0 0 10px;font-size:15px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--ln);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--ln);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:13px}
+tr:last-child td{border:0}
+.tag{display:inline-block;padding:0 9px;border-radius:99px;background:var(--acs);color:var(--ac);font-size:12px}
+.tag.w{background:none;border:1px solid var(--wr);color:var(--wr)}
+.tag.d{background:none;border:1px solid var(--dg);color:var(--dg)}
+.li{padding:7px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:8px}
+.li:last-child{border:0}
+.em{color:var(--mut);padding:10px 0}
+.ov{position:fixed;inset:0;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:12px;overflow:auto;z-index:9}
+.ov .box{max-width:640px;max-height:94vh;overflow:auto}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm label{display:grid;gap:3px;font-size:13px;color:var(--mut)}
+.fm label.w{grid-column:1/-1}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+svg .v{fill:var(--ink)}
+svg rect{fill:var(--ac)}
+@media(max-width:560px){.fm{grid-template-columns:1fr}nav{flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap;flex:none}main{padding:12px}header{padding:10px 12px}nav{padding:8px 12px 0}}
+@media(pointer:coarse){input,select,textarea{font-size:16px}button{min-height:40px}nav button{min-height:44px}}
+</style>
+</head>
+<body>
+<div id="lock"><div class="box">
+<h2>ترکر مراجع</h2><p id="lmsg"></p>
+<input id="pw" type="password" placeholder="رمز عبور" autocomplete="off" onkeydown="if(event.key=='Enter')unlock()">
+<input id="pw2" type="password" placeholder="تکرار رمز عبور" autocomplete="off" hidden>
+<button class="pri" id="lbtn" onclick="unlock()">ورود</button><div id="lerr"></div>
+<button class="dng" id="rbtn" onclick="resetAsk()" hidden>رمز را فراموش کرده‌ام (ریست کامل)</button>
+</div></div>
+<div id="app" hidden>
+<header><h1>ترکر مراجع</h1>
+<div class="tools">
+<label>قفل خودکار بعد از <select id="idle" onchange="setIdle(this.value)"><option value="2">۲</option><option value="5">۵</option><option value="10">۱۰</option><option value="15">۱۵</option></select> دقیقه</label>
+<button onclick="exp()">دریافت بکاپ</button>
+<button onclick="$('#fi').click()">بازیابی بکاپ</button>
+<button class="pri" onclick="lock()">قفل کن</button>
+<input type="file" id="fi" hidden onchange="impPick(this)">
+</div></header>
+<nav>
+<button data-t="dash" onclick="go('dash')">داشبورد</button>
+<button data-t="clients" onclick="go('clients')">پرونده مراجع</button>
+<button data-t="sessions" onclick="go('sessions')">جلسه‌ها</button>
+<button data-t="tasks" onclick="go('tasks')">تکالیف</button>
+<button data-t="pays" onclick="go('pays')">پرداخت‌ها</button>
+</nav>
+<main id="main"></main>
+</div>
+<div id="modal"></div>
+<script>
+const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder(),LS='ct_vault',MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+let key=null,salt=null,D=emptyD(),tab='dash',flt='',timer,fails=0,pend=null;
+function emptyD(){return{clients:[],sessions:[],tasks:[],pays:[]}}
+/* ---- crypto ---- */
+function b64(b){let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function ub(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(pw,s){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)));return{s:b64(salt),i:b64(iv),c:b64(ct)}}
+async function openV(v,k){return Object.assign(emptyD(),JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(v.i)},k,ub(v.c)))))}
+async function save(){try{localStorage.setItem(LS,JSON.stringify(await seal(D)))}catch(e){alert('ذخیره‌سازی مرورگر در دسترس نیست. حتماً بکاپ بگیرید.')}}
+/* ---- lock ---- */
+function showLock(){const has=!!localStorage.getItem(LS);$('#app').hidden=true;$('#lock').hidden=false;$('#pw').value=$('#pw2').value='';$('#pw2').hidden=has;$('#rbtn').hidden=!has;$('#lbtn').textContent=has?'ورود':'ساخت رمز و شروع';$('#lmsg').textContent=has?'رمز عبور را وارد کنید.':'اولین بار است. یک رمز عبور حداقل ۸ کاراکتری بسازید. این رمز قابل بازیابی نیست؛ اگر فراموش شود، اطلاعات هم از دست می‌رود.'}
+function err(m){$('#lerr').textContent=m}
+async function unlock(){const p=$('#pw').value,v=localStorage.getItem(LS);err('');
+ if(!v){if(p.length<8)return err('رمز باید حداقل ۸ کاراکتر باشد.');if(p!==$('#pw2').value)return err('تکرار رمز با رمز اول یکی نیست.')}
+ if(fails)await new Promise(r=>setTimeout(r,Math.min(fails*1000,8000)));
+ try{if(!v){salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);D=emptyD();await save()}
+ else{const o=JSON.parse(v);salt=ub(o.s);key=await derive(p,salt);D=await openV(o,key)}}
+ catch(e){key=null;fails++;return err('رمز اشتباه است.')}
+ fails=0;$('#lock').hidden=true;$('#app').hidden=false;$('#idle').value=localStorage.getItem('ct_idle')||'5';tab='dash';bump();render();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+function resetAsk(){$('#modal').innerHTML='<div class="ov"><div class="box"><h3 style="color:var(--dg)">ریست کامل ترکر</h3><p>با این کار <b>همه اطلاعات این مرورگر</b> (مراجعین، جلسه‌ها، تکالیف و پرداخت‌ها) برای همیشه پاک می‌شود و قابل برگشت نیست. بعد از آن می‌توانید رمز جدید بسازید و از اول شروع کنید.</p><p class="em">اگر بکاپی دارید که رمزش را به خاطر دارید، بعد از ریست می‌توانید آن را بازیابی کنید.</p><label>برای تأیید، کلمه «حذف» را تایپ کنید:<input id="rc" autocomplete="off" onkeydown="if(event.key==\'Enter\')resetGo()"></label><div id="re" style="color:var(--dg)"></div><div class="bar"><button class="dng" onclick="resetGo()">پاک کردن همه اطلاعات</button><button class="pri" onclick="closeM()">انصراف</button></div></div></div>';$('#rc').focus()}
+function resetGo(){if($('#rc').value.trim()!=='حذف')return $('#re').textContent='برای تأیید باید دقیقاً کلمه «حذف» را تایپ کنید.';
+ localStorage.removeItem(LS);localStorage.removeItem('ct_idle');fails=0;key=null;salt=null;D=emptyD();closeM();showLock();err('');$('#lmsg').textContent='همه اطلاعات پاک شد. '+$('#lmsg').textContent}
+function lock(){key=null;D=emptyD();clearTimeout(timer);$('#main').innerHTML='';$('#modal').innerHTML='';showLock()}
+function idleMs(){return(+localStorage.getItem('ct_idle')||5)*60000}
+function setIdle(v){localStorage.setItem('ct_idle',v);bump()}
+let last=Date.now();
+function bump(){if(!key)return;last=Date.now();clearTimeout(timer);timer=setTimeout(lock,idleMs())}
+function wake(){if(key&&Date.now()-last>=idleMs())lock()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')wake()});addEventListener('pageshow',wake);addEventListener('focus',wake);
+['mousemove','keydown','click','touchstart','scroll'].forEach(e=>addEventListener(e,bump,{passive:true}));
+/* ---- backup ---- */
+const touch=()=>matchMedia('(pointer:coarse)').matches;
+async function exp(){const txt=JSON.stringify(await seal(D)),nm='tracker-backup-'+today().replace(/\//g,'-');
+ if(touch()&&navigator.canShare){try{const f=new File([txt],nm+'.ctbak.txt',{type:'text/plain'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بکاپ ترکر مراجع'});return}}catch(e){if(e&&e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/octet-stream'}));a.download=nm+'.ctbak';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function impPick(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{pend=JSON.parse(r.result);if(!pend.s||!pend.i||!pend.c)throw 0}catch(e){return alert('فایل بکاپ معتبر نیست.')}
+ $('#modal').innerHTML='<div class="ov"><div class="box"><h3>بازیابی بکاپ</h3><p class="em">اطلاعات فعلی با اطلاعات بکاپ جایگزین می‌شود. رمزی را وارد کنید که موقع گرفتن بکاپ داشتید.</p><input id="bp" type="password" placeholder="رمز بکاپ"><div id="be" style="color:var(--dg)"></div><div class="bar"><button class="pri" onclick="impGo()">بازیابی</button><button onclick="closeM()">انصراف</button></div></div></div>'};r.readAsText(f)}
+async function impGo(){try{const k=await derive($('#bp').value,ub(pend.s));D=await openV(pend,k);await save();closeM();render()}catch(e){$('#be').textContent='رمز اشتباه است یا فایل خراب است.'}}
+function closeM(){$('#modal').innerHTML=''}
+/* ---- dates ---- */
+function g2j(gy,gm,gd){const m=[0,31,59,90,120,151,181,212,243,273,304,334];let jy=gy<=1600?0:979;gy-=gy<=1600?621:1600;const g2=gm>2?gy+1:gy;let d=365*gy+~~((g2+3)/4)-~~((g2+99)/100)+~~((g2+399)/400)-80+gd+m[gm-1];jy+=33*~~(d/12053);d%=12053;jy+=4*~~(d/1461);d%=1461;if(d>365){jy+=~~((d-1)/365);d=(d-1)%365}const jm=d<186?1+~~(d/31):7+~~((d-186)/30),jd=1+(d<186?d%31:(d-186)%30);return[jy,jm,jd]}
+function j2g(jy,jm,jd){let gy=jy<=979?621:1600;jy-=jy<=979?0:979;let d=365*jy+~~(jy/33)*8+~~((jy%33+3)/4)+78+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);gy+=400*~~(d/146097);d%=146097;if(d>36524){gy+=100*~~(--d/36524);d%=36524;if(d>=365)d++}gy+=4*~~(d/1461);d%=1461;if(d>365){gy+=~~((d-1)/365);d=(d-1)%365}let gd=d+1;const a=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];let gm;for(gm=0;gm<13;gm++){if(gd<=a[gm])break;gd-=a[gm]}return[gy,gm,gd]}
+const p2=n=>String(n).padStart(2,'0');
+function today(){const n=new Date(),j=g2j(n.getFullYear(),n.getMonth()+1,n.getDate());return j[0]+'/'+p2(j[1])+'/'+p2(j[2])}
+function dn(s){const[y,m,d]=s.split('/').map(Number),g=j2g(y,m,d);return Date.UTC(g[0],g[1]-1,g[2])/864e5}
+const nd=s=>String(s).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const money=n=>fa(Math.abs(Math.round(n)).toLocaleString('en-US').replace(/,/g,'٬'))+' تومان';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+/* ---- data helpers ---- */
+const cn=id=>(D.clients.find(c=>c.id==id)||{name:'—'}).name;
+function bal(id){const f=D.sessions.filter(s=>s.cid==id&&s.status=='برگزار شده').reduce((a,s)=>a+(+s.fee||0),0),p=D.pays.filter(x=>x.cid==id).reduce((a,x)=>a+(+x.amount||0),0);return[f,p,f-p]}
+const balTxt=b=>b>0?`<span class="tag d">بدهکار: ${money(b)}</span>`:b<0?`<span class="tag">بستانکار: ${money(b)}</span>`:'تسویه';
+const S={
+clients:{t:'مراجع',f:[['name','نام و نام خانوادگی','text',1],['phone','تماس','text'],['age','سن','text'],['job','شغل','text'],['edu','تحصیلات','text'],['status','وضعیت','sel',0,['فعال','در انتظار','ختم']],['total','تعداد جلسات','num'],['fee','هزینه هر جلسه (تومان)','num'],['reason','علت مراجعه','area'],['goals','اهداف مشاوره','area'],['history','سابقه و یادداشت‌های بالینی','area']]},
+sessions:{t:'جلسه',f:[['cid','مراجع','client',1],['date','تاریخ (شمسی)','date',1],['time','ساعت','time'],['type','نوع جلسه','sel',0,['حضوری','آنلاین','تلفنی']],['dur','مدت (دقیقه)','num'],['status','وضعیت','sel',0,['برنامه‌ریزی‌شده','برگزار شده','لغو','غیبت']],['fee','مبلغ جلسه (تومان)','num'],['notes','یادداشت جلسه','area']]},
+tasks:{t:'تکلیف',f:[['cid','مراجع','client',1],['title','عنوان تکلیف','text',1],['due','موعد (شمسی)','date'],['done','انجام شده','chk'],['notes','توضیحات','area']]},
+pays:{t:'پرداخت',f:[['cid','مراجع','client',1],['date','تاریخ (شمسی)','date',1],['amount','مبلغ (تومان)','num',1],['note','توضیح','text']]}};
+function defs(e){const t=today();return e=='clients'?{status:'فعال'}:e=='sessions'?{date:t,type:'حضوری',dur:'45',status:'برنامه‌ریزی‌شده',cid:flt,fee:(D.clients.find(c=>c.id==flt)||{}).fee||''}:e=='tasks'?{cid:flt}:{date:t,cid:flt}}
+/* ---- forms ---- */
+function openForm(ent,id){const s=S[ent],o=id?D[ent].find(x=>x.id==id):defs(ent);let h=`<h3>${id?'ویرایش':'افزودن'} ${s.t}</h3><div class="fm">`;
+ for(const[k,l,t,r,opt]of s.f){const v=o[k]??'';h+=`<label class="${t=='area'?'w':''}">${l}${r?' *':''}`+(t=='area'?`<textarea name="${k}" rows="3">${esc(v)}</textarea>`:t=='sel'?`<select name="${k}">${opt.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`:t=='client'?`<select name="${k}" ${ent=='sessions'?'onchange="cfee(this)"':''}><option value="">انتخاب کنید</option>${D.clients.map(c=>`<option value="${c.id}" ${c.id==v?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:t=='chk'?`<input type="checkbox" name="${k}" ${v?'checked':''}>`:`<input name="${k}" value="${esc(v)}" ${t=='time'?'placeholder="۱۴:۳۰"':''}${t=='date'?'placeholder="۱۴۰۵/۰۹/۱۴"':''}>`)+'</label>'}
+ h+=`</div><div class="bar"><button class="pri" onclick="sub('${ent}','${id||''}')">ذخیره</button><button onclick="closeM()">انصراف</button>${id?`<button class="dng" onclick="del('${ent}','${id}')">حذف</button>`:''}</div>`;
+ $('#modal').innerHTML=`<div class="ov"><div class="box" id="fb">${h}</div></div>`}
+function cfee(s){const c=D.clients.find(x=>x.id==s.value),f=$('#fb [name=fee]');if(c&&c.fee&&f&&!f.value)f.value=c.fee}
+function sc(c){const n=D.sessions.filter(s=>s.cid==c.id&&s.status=='برگزار شده').length;return fa(n)+(c.total?' از '+fa(c.total)+(n>=+c.total?' (تکمیل)':''):'')}
+async function sub(ent,id){const b=$('#fb'),o={};
+ for(const[k,l,t,r]of S[ent].f){const e=b.querySelector(`[name=${k}]`);let v=t=='chk'?e.checked:e.value.trim();
+  if(t=='date'||t=='num'||t=='time')v=nd(v).replace(/[,٬]/g,'');
+  if(r&&!v)return alert(l+' را وارد کنید.');
+  if(t=='date'&&v){const m=v.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>31)return alert('تاریخ را مثل ۱۴۰۵/۰۹/۱۴ وارد کنید.');v=m[1]+'/'+p2(m[2])+'/'+p2(m[3])}
+  if(t=='num'&&v&&isNaN(v))return alert(l+' باید عدد باشد.');
+  o[k]=v}
+ if(ent=='sessions'&&o.fee===''){const c=D.clients.find(x=>x.id==o.cid);if(c&&c.fee)o.fee=c.fee}
+ if(id)Object.assign(D[ent].find(x=>x.id==id),o);else D[ent].push({id:uid(),...o});
+ await save();closeM();render()}
+async function del(ent,id){if(!confirm(ent=='clients'?'این مراجع با همه جلسه‌ها، تکالیف و پرداخت‌هایش حذف می‌شود. مطمئنید؟':'حذف شود؟'))return;
+ D[ent]=D[ent].filter(x=>x.id!=id);if(ent=='clients')for(const k of['sessions','tasks','pays'])D[k]=D[k].filter(x=>x.cid!=id);
+ await save();closeM();render()}
+async function tgl(id){const t=D.tasks.find(x=>x.id==id);t.done=!t.done;await save();render()}
+/* ---- views ---- */
+function go(t){tab=t;flt='';render()}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));$('#main').innerHTML=V[tab]()}
+function head(title,ent,extra=''){return`<div class="row"><h2>${title}</h2><div class="bar">${extra}<button class="pri" onclick="openForm('${ent}')">افزودن ${S[ent].t}</button></div></div>`}
+function csel(){return`<select style="width:auto" onchange="flt=this.value;render()"><option value="">همه مراجع</option>${D.clients.map(c=>`<option value="${c.id}" ${c.id==flt?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`}
+const empty=(m)=>`<div class="em">${m}</div>`;
+const V={
+dash(){const t=today(),ym=t.slice(0,7),tn=dn(t),act=D.clients.filter(c=>c.status=='فعال').length,
+ mon=D.sessions.filter(s=>s.date.startsWith(ym)&&s.status!='لغو').length,
+ wk=D.sessions.filter(s=>s.status=='برنامه‌ریزی‌شده'&&dn(s.date)>=tn&&dn(s.date)<=tn+7).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),
+ inc=D.pays.filter(p=>p.date.startsWith(ym)).reduce((a,p)=>a+(+p.amount||0),0),
+ debt=D.clients.reduce((a,c)=>a+Math.max(0,bal(c.id)[2]),0),
+ miss=D.sessions.filter(s=>s.status=='برنامه‌ریزی‌شده'&&s.date<t),
+ od=D.tasks.filter(x=>!x.done&&x.due&&x.due<t);
+ let[y,m]=t.split('/').map(Number),ms=[];for(let i=0;i<6;i++){ms.unshift([y,m]);m--;if(m<1){m=12;y--}}
+ const cs=ms.map(([y,m])=>D.sessions.filter(s=>s.status=='برگزار شده'&&s.date.startsWith(y+'/'+p2(m))).length),mx=Math.max(1,...cs);
+ const chart=`<svg viewBox="0 0 360 150" width="100%" role="img" aria-label="نمودار جلسه‌های برگزارشده در ۶ ماه اخیر">${ms.map(([y,m],i)=>{const h=cs[i]/mx*90,x=14+i*57;return`<rect x="${x}" y="${110-h}" width="38" height="${Math.max(h,2)}" rx="4"/><text class="v" x="${x+19}" y="${104-h}" text-anchor="middle">${fa(cs[i])}</text><text x="${x+19}" y="130" text-anchor="middle">${MN[m-1]}</text>`}).join('')}</svg>`;
+ return`<div class="stats"><div><b>${fa(act)}</b><span>مراجع فعال</span></div><div><b>${fa(mon)}</b><span>جلسه این ماه</span></div><div><b>${fa(wk.length)}</b><span>جلسه در ۷ روز آینده</span></div><div><b>${money(inc)}</b><span>درآمد این ماه</span></div><div><b>${money(debt)}</b><span>مجموع بدهی‌ها</span></div></div>
+ <div class="grid"><div class="pn"><h3>روند جلسه‌های برگزارشده (۶ ماه اخیر)</h3>${chart}</div>
+ <div class="pn"><h3>یادآوری‌ها</h3>${wk.map(s=>`<div class="li"><span>${esc(cn(s.cid))} · ${s.type}</span><span>${fa(s.date)} ${fa(s.time||'')}</span></div>`).join('')}
+ ${miss.map(s=>`<div class="li"><span>${esc(cn(s.cid))}: وضعیت جلسه ثبت نشده</span><span class="tag w">${fa(s.date)}</span></div>`).join('')}
+ ${od.map(x=>`<div class="li"><span>${esc(cn(x.cid))}: ${esc(x.title)}</span><span class="tag d">موعد ${fa(x.due)}</span></div>`).join('')}
+ ${wk.length+miss.length+od.length?'':empty('یادآوری فعالی نیست.')}</div></div>`},
+clients(){const l=D.clients.filter(c=>!flt||c.status==flt);
+ return head('پرونده مراجع','clients',`<select style="width:auto" onchange="flt=this.value;render()"><option value="">همه وضعیت‌ها</option>${S.clients.f[5][4].map(x=>`<option ${x==flt?'selected':''}>${x}</option>`).join('')}</select>`)+
+ (l.length?`<div class="tw"><table><tr><th>نام</th><th>تماس</th><th>وضعیت</th><th>جلسه‌ها (برگزار شده)</th><th>هزینه هر جلسه</th><th>حساب</th><th></th></tr>${l.map(c=>`<tr><td>${esc(c.name)}</td><td>${fa(esc(c.phone||''))}</td><td><span class="tag">${c.status}</span></td><td>${sc(c)}</td><td>${c.fee?money(c.fee):'—'}</td><td>${balTxt(bal(c.id)[2])}</td><td><button onclick="openForm('clients','${c.id}')">پرونده</button></td></tr>`).join('')}</table></div>`:empty('هنوز مراجعی ثبت نشده. با «افزودن مراجع» شروع کنید.'))},
+sessions(){const l=D.sessions.filter(s=>!flt||s.cid==flt).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)),cl={'برگزار شده':'tag','برنامه‌ریزی‌شده':'tag w','لغو':'tag d','غیبت':'tag d'};
+ return head('جلسه‌ها','sessions',csel())+(l.length?`<div class="tw"><table><tr><th>مراجع</th><th>تاریخ</th><th>نوع و مدت</th><th>وضعیت</th><th>مبلغ</th><th>یادداشت</th><th></th></tr>${l.map(s=>`<tr><td>${esc(cn(s.cid))}</td><td>${fa(s.date)} ${fa(s.time||'')}</td><td>${s.type}${s.dur?' · '+fa(s.dur)+' دقیقه':''}</td><td><span class="${cl[s.status]}">${s.status}</span></td><td>${s.fee?money(s.fee):'—'}</td><td>${esc((s.notes||'').slice(0,60))}</td><td><button onclick="openForm('sessions','${s.id}')">ویرایش</button></td></tr>`).join('')}</table></div>`:empty(D.clients.length?'جلسه‌ای ثبت نشده.':'اول یک مراجع اضافه کنید.'))},
+tasks(){const t=today(),l=D.tasks.filter(x=>!flt||x.cid==flt).sort((a,b)=>(a.done-b.done)||(a.due||'9').localeCompare(b.due||'9'));
+ return head('تکالیف','tasks',csel())+(l.length?`<div class="tw"><table><tr><th>انجام شد</th><th>مراجع</th><th>تکلیف</th><th>موعد</th><th></th></tr>${l.map(x=>`<tr><td><input type="checkbox" ${x.done?'checked':''} onchange="tgl('${x.id}')"></td><td>${esc(cn(x.cid))}</td><td>${esc(x.title)}</td><td>${x.due?`<span class="${!x.done&&x.due<t?'tag d':''}">${fa(x.due)}</span>`:'—'}</td><td><button onclick="openForm('tasks','${x.id}')">ویرایش</button></td></tr>`).join('')}</table></div>`:empty('تکلیفی ثبت نشده.'))},
+pays(){const l=D.pays.filter(p=>!flt||p.cid==flt).sort((a,b)=>b.date.localeCompare(a.date)),cs=D.clients.filter(c=>!flt||c.id==flt);
+ return head('پرداخت‌ها','pays',csel())+`<div class="tw" style="margin-bottom:16px"><table><tr><th>مراجع</th><th>هزینه جلسه‌ها</th><th>پرداخت‌شده</th><th>مانده</th></tr>${cs.map(c=>{const[f,p,b]=bal(c.id);return`<tr><td>${esc(c.name)}</td><td>${money(f)}</td><td>${money(p)}</td><td>${balTxt(b)}</td></tr>`}).join('')||`<tr><td colspan="4">${empty('مراجعی ثبت نشده.')}</td></tr>`}</table></div>`+
+ (l.length?`<div class="tw"><table><tr><th>تاریخ</th><th>مراجع</th><th>مبلغ</th><th>توضیح</th><th></th></tr>${l.map(p=>`<tr><td>${fa(p.date)}</td><td>${esc(cn(p.cid))}</td><td>${money(p.amount)}</td><td>${esc(p.note||'')}</td><td><button onclick="openForm('pays','${p.id}')">ویرایش</button></td></tr>`).join('')}</table></div>`:empty('پرداختی ثبت نشده.'))}};
+showLock();
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
